@@ -62,8 +62,8 @@ public final class ServletUtils {
         Objects.requireNonNull(transformation);
 
         InputStream transformed = transformation.apply(input);
-        return transformed instanceof ServletInputStream
-                ? (ServletInputStream) transformed
+        return transformed instanceof ServletInputStream servletInputStream
+                ? servletInputStream
                 : new ServletInputStreamWrapper(transformed, input);
     }
 
@@ -158,8 +158,8 @@ public final class ServletUtils {
         Objects.requireNonNull(transformation);
 
         Reader transformed = transformation.apply(input);
-        return transformed instanceof BufferedReader
-                ? (BufferedReader) transformed
+        return transformed instanceof BufferedReader bufferedReader
+                ? bufferedReader
                 : new BufferedReader(transformed);
     }
 
@@ -184,8 +184,8 @@ public final class ServletUtils {
         Objects.requireNonNull(transformation);
 
         OutputStream transformed = transformation.apply(output);
-        return transformed instanceof ServletOutputStream
-                ? (ServletOutputStream) transformed
+        return transformed instanceof ServletOutputStream servletOutputStream
+                ? servletOutputStream
                 : new ServletOutputStreamWrapper(transformed, output);
     }
 
@@ -253,8 +253,8 @@ public final class ServletUtils {
         Objects.requireNonNull(transformation);
 
         Writer transformed = transformation.apply(output);
-        return transformed instanceof PrintWriter
-                ? (PrintWriter) transformed
+        return transformed instanceof PrintWriter printWriter
+                ? printWriter
                 : new PrintWriter(transformed);
     }
 }

@@ -116,8 +116,9 @@ class OutputTransformingHttpServletResponseWrapperTest {
                 HttpServletResponse response = mock(HttpServletResponse.class);
 
                 ServletOutputStream outputStream = mock(ServletOutputStream.class);
+                ServletOutputStream otherOutputStream = mock(ServletOutputStream.class);
 
-                when(response.getOutputStream()).thenReturn(outputStream, outputStream, mock(ServletOutputStream.class));
+                when(response.getOutputStream()).thenReturn(outputStream, outputStream, otherOutputStream);
 
                 HttpServletResponse wrapper = createWrapper(response);
 
@@ -212,8 +213,9 @@ class OutputTransformingHttpServletResponseWrapperTest {
                 HttpServletResponse response = mock(HttpServletResponse.class);
 
                 PrintWriter writer = mock(PrintWriter.class);
+                PrintWriter otherWriter = mock(PrintWriter.class);
 
-                when(response.getWriter()).thenReturn(writer, writer, mock(PrintWriter.class));
+                when(response.getWriter()).thenReturn(writer, writer, otherWriter);
 
                 HttpServletResponse wrapper = createWrapper(response);
 
@@ -238,7 +240,9 @@ class OutputTransformingHttpServletResponseWrapperTest {
         void testWithOutputStream() throws IOException {
             HttpServletResponse response = mock(HttpServletResponse.class);
 
-            when(response.getOutputStream()).thenReturn(mock(ServletOutputStream.class));
+            ServletOutputStream outputStream = mock(ServletOutputStream.class);
+
+            when(response.getOutputStream()).thenReturn(outputStream);
 
             HttpServletResponse wrapper = createWrapper(response);
 
@@ -257,7 +261,9 @@ class OutputTransformingHttpServletResponseWrapperTest {
         void testWithWriter() throws IOException {
             HttpServletResponse response = mock(HttpServletResponse.class);
 
-            when(response.getWriter()).thenReturn(mock(PrintWriter.class));
+            PrintWriter writer = mock(PrintWriter.class);
+
+            when(response.getWriter()).thenReturn(writer);
 
             HttpServletResponse wrapper = createWrapper(response);
 
@@ -281,7 +287,9 @@ class OutputTransformingHttpServletResponseWrapperTest {
         void testWithOutputStream() throws IOException {
             HttpServletResponse response = mock(HttpServletResponse.class);
 
-            when(response.getOutputStream()).thenReturn(mock(ServletOutputStream.class));
+            ServletOutputStream outputStream = mock(ServletOutputStream.class);
+
+            when(response.getOutputStream()).thenReturn(outputStream);
 
             HttpServletResponse wrapper = createWrapper(response);
 
@@ -300,7 +308,9 @@ class OutputTransformingHttpServletResponseWrapperTest {
         void testWithWriter() throws IOException {
             HttpServletResponse response = mock(HttpServletResponse.class);
 
-            when(response.getWriter()).thenReturn(mock(PrintWriter.class));
+            PrintWriter writer = mock(PrintWriter.class);
+
+            when(response.getWriter()).thenReturn(writer);
 
             HttpServletResponse wrapper = createWrapper(response);
 

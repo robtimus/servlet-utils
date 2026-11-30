@@ -363,11 +363,10 @@ public abstract class BodyCapturingFilter implements Filter {
      */
     public static void ensureBodyConsumed(HttpServletRequest request, boolean preferReader) throws IOException {
         ServletRequest current = request;
-        while (current instanceof HttpServletRequestWrapper && !(current instanceof BodyCapturingRequest)) {
-            current = ((HttpServletRequestWrapper) current).getRequest();
+        while (current instanceof HttpServletRequestWrapper httpServletRequestWrapper && !(current instanceof BodyCapturingRequest)) {
+            current = httpServletRequestWrapper.getRequest();
         }
-        if (current instanceof BodyCapturingRequest) {
-            BodyCapturingRequest bodyCapturingRequest = (BodyCapturingRequest) current;
+        if (current instanceof BodyCapturingRequest bodyCapturingRequest) {
             bodyCapturingRequest.consume(preferReader);
         }
     }

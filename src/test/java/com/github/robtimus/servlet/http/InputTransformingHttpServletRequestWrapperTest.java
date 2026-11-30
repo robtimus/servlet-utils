@@ -117,8 +117,9 @@ class InputTransformingHttpServletRequestWrapperTest {
                 HttpServletRequest request = mock(HttpServletRequest.class);
 
                 ServletInputStream inputStream = mock(ServletInputStream.class);
+                ServletInputStream otherInputStream = mock(ServletInputStream.class);
 
-                when(request.getInputStream()).thenReturn(inputStream, inputStream, mock(ServletInputStream.class));
+                when(request.getInputStream()).thenReturn(inputStream, inputStream, otherInputStream);
 
                 HttpServletRequest wrapper = createWrapper(request);
 
@@ -222,8 +223,9 @@ class InputTransformingHttpServletRequestWrapperTest {
                 HttpServletRequest request = mock(HttpServletRequest.class);
 
                 BufferedReader reader = mock(BufferedReader.class);
+                BufferedReader otherReader = mock(BufferedReader.class);
 
-                when(request.getReader()).thenReturn(reader, reader, mock(BufferedReader.class));
+                when(request.getReader()).thenReturn(reader, reader, otherReader);
 
                 HttpServletRequest wrapper = createWrapper(request);
 

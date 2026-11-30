@@ -24,7 +24,6 @@ import static org.mockito.Mockito.when;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import jakarta.servlet.http.Cookie;
@@ -112,7 +111,7 @@ class CookieUtilsTest {
 
             List<String> names = CookieUtils.cookieStream(request)
                     .map(Cookie::getName)
-                    .collect(Collectors.toList());
+                    .toList();
             assertEquals(Collections.emptyList(), names);
         }
 
@@ -123,7 +122,7 @@ class CookieUtilsTest {
 
             List<String> names = CookieUtils.cookieStream(request)
                     .map(Cookie::getName)
-                    .collect(Collectors.toList());
+                    .toList();
             assertEquals(Collections.emptyList(), names);
         }
 
@@ -132,11 +131,11 @@ class CookieUtilsTest {
         void testNonEmptyCookieArray() {
             List<String> names = CookieUtils.cookieStream(request)
                     .map(Cookie::getName)
-                    .collect(Collectors.toList());
+                    .toList();
 
             List<String> expectedNames = IntStream.range(MIN_COOKIE_NUMBER, MAX_COOKIE_NUMBER)
                     .mapToObj(CookieUtilsTest::cookieName)
-                    .collect(Collectors.toList());
+                    .toList();
 
             assertEquals(expectedNames, names);
         }
